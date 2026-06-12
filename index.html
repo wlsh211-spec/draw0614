@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班級重要資訊佈告欄</title>
+    <!-- 引入 Tailwind CSS 進行快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google 字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FDFBF7; /* 溫暖的米色背景 */
+            color: #4A4A4A;
+        }
+        
+        /* 自訂卡片浮動動畫 */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 標題漸層文字 */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #B97A57 0%, #D8A07A 100%);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- 頂部橫幅 (Header) -->
+    <header class="bg-gradient-to-b from-[#EEDFD3] to-[#FDFBF7] pt-12 pb-16 px-4 relative overflow-hidden">
+        <!-- 背景裝飾圖案 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg class="absolute top-4 left-10 text-[#B97A57] w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16"/></svg>
+            <svg class="absolute bottom-4 right-10 text-[#B97A57] w-24 h-24" fill="currentColor" viewBox="0 0 24 24"><path d="M12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,7H13V13H11V7M11,15H13V17H11V15Z"/></svg>
+        </div>
+
+        <div class="max-w-3xl mx-auto text-center relative z-10">
+            <div class="inline-block bg-white px-4 py-1 rounded-full text-sm font-semibold text-[#B97A57] mb-4 shadow-sm">
+                <i class="fa-solid fa-seedling mr-2"></i> 一年 A 班
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-[#8C5E45]">班級資訊佈告欄</h1>
+            <p class="text-lg text-[#A07C66] font-medium" id="currentDate">讀取日期中...</p>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-3xl mx-auto px-4 w-full flex-grow -mt-8 relative z-20 pb-12">
+        
+        <!-- 區塊 A：導師的話 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-[#F0E6DD] p-6 md:p-8 mb-6 hover-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-2 h-full bg-[#E0A96D]"></div> <!-- 左側裝飾線 -->
+            
+            <div class="flex items-center mb-5">
+                <div class="w-12 h-12 rounded-full bg-[#FEF4EC] flex items-center justify-center text-[#E0A96D] text-xl mr-4 shadow-sm">
+                    <i class="fa-solid fa-comment-dots"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[#6D4C41]">導師的話</h2>
+            </div>
+            
+            <div class="text-[#5D5D5D] leading-relaxed space-y-4 text-justify">
+                <p>親愛的家長與同學們大家好：</p>
+                <p>這週我們將迎來本學期第一次的段考，希望同學們都能保持平常心，發揮應有的實力。最近天氣逐漸轉涼，早晚溫差較大，請大家務必在書包裡準備一件薄外套，以免著涼感冒了。</p>
+                <p>另外，下週四的戶外教學行前通知單已經發放，請家長詳閱後，協助孩子整理所需物品，並於這週五前交回條給班長。有任何問題隨時歡迎透過聯絡簿與我聯繫！</p>
+                <p class="text-right text-[#A07C66] font-semibold mt-4">導師 莊老師 敬上</p>
+            </div>
+        </section>
+
+        <!-- 區塊 B：本週重要事項 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-[#F0E6DD] p-6 md:p-8 mb-6 hover-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-2 h-full bg-[#82B3A4]"></div> <!-- 左側裝飾線 (柔和綠色) -->
+            
+            <div class="flex items-center mb-5">
+                <div class="w-12 h-12 rounded-full bg-[#EEF5F2] flex items-center justify-center text-[#82B3A4] text-xl mr-4 shadow-sm">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[#6D4C41]">本週重要事項</h2>
+            </div>
+
+            <ul class="space-y-4">
+                <li class="flex items-start bg-[#FAFAFA] p-4 rounded-xl border border-gray-100">
+                    <i class="fa-regular fa-circle-check text-[#82B3A4] text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                    <div>
+                        <h3 class="font-bold text-[#4A4A4A]">繳交戶外教學回條</h3>
+                        <p class="text-sm text-gray-500 mt-1">請於本週五 (10/20) 前交給班長，逾期不候。</p>
+                    </div>
+                </li>
+                <li class="flex items-start bg-[#FAFAFA] p-4 rounded-xl border border-gray-100">
+                    <i class="fa-regular fa-circle-check text-[#82B3A4] text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                    <div>
+                        <h3 class="font-bold text-[#4A4A4A]">第一次段考日程公佈</h3>
+                        <p class="text-sm text-gray-500 mt-1">考試日期為下週二、三 (10/24-10/25)，詳細考試範圍已張貼於教室公佈欄。</p>
+                    </div>
+                </li>
+                <li class="flex items-start bg-[#FAFAFA] p-4 rounded-xl border border-gray-100">
+                    <i class="fa-solid fa-triangle-exclamation text-[#E6A87C] text-xl mt-0.5 mr-3 flex-shrink-0"></i>
+                    <div>
+                        <h3 class="font-bold text-[#4A4A4A]">服儀檢查提醒</h3>
+                        <p class="text-sm text-gray-500 mt-1">週四 (10/19) 朝會將進行服裝儀容檢查，請同學注意指甲長度與制服學號。</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 區塊 C：學校重要連結 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-[#F0E6DD] p-6 md:p-8 hover-card relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-2 h-full bg-[#B2A4D4]"></div> <!-- 左側裝飾線 (柔和紫色) -->
+            
+            <div class="flex items-center mb-5">
+                <div class="w-12 h-12 rounded-full bg-[#F4F2F8] flex items-center justify-center text-[#B2A4D4] text-xl mr-4 shadow-sm">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-[#6D4C41]">學校重要連結</h2>
+            </div>
+
+            <!-- 連結按鈕網格 -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- 連結 1 -->
+                <a href="#" class="flex flex-col items-center justify-center p-4 bg-[#FDFBF7] border border-[#F0E6DD] rounded-xl hover:bg-[#F4F2F8] hover:border-[#B2A4D4] transition duration-200 group text-center">
+                    <i class="fa-solid fa-school text-2xl text-[#C5B9E0] group-hover:text-[#B2A4D4] mb-2 transition"></i>
+                    <span class="font-medium text-[#5D5D5D] group-hover:text-[#6D4C41]">學校官方網站</span>
+                </a>
+                
+                <!-- 連結 2 -->
+                <a href="#" class="flex flex-col items-center justify-center p-4 bg-[#FDFBF7] border border-[#F0E6DD] rounded-xl hover:bg-[#FEF4EC] hover:border-[#E0A96D] transition duration-200 group text-center">
+                    <i class="fa-solid fa-utensils text-2xl text-[#EAC9A7] group-hover:text-[#E0A96D] mb-2 transition"></i>
+                    <span class="font-medium text-[#5D5D5D] group-hover:text-[#6D4C41]">本月營養午餐菜單</span>
+                </a>
+
+                <!-- 連結 3 -->
+                <a href="#" class="flex flex-col items-center justify-center p-4 bg-[#FDFBF7] border border-[#F0E6DD] rounded-xl hover:bg-[#EEF5F2] hover:border-[#82B3A4] transition duration-200 group text-center">
+                    <i class="fa-solid fa-book-open text-2xl text-[#AED1C6] group-hover:text-[#82B3A4] mb-2 transition"></i>
+                    <span class="font-medium text-[#5D5D5D] group-hover:text-[#6D4C41]">線上成績查詢系統</span>
+                </a>
+
+                <!-- 連結 4 -->
+                <a href="#" class="flex flex-col items-center justify-center p-4 bg-[#FDFBF7] border border-[#F0E6DD] rounded-xl hover:bg-[#FEF4EC] hover:border-[#E0A96D] transition duration-200 group text-center">
+                    <i class="fa-solid fa-file-invoice text-2xl text-[#EAC9A7] group-hover:text-[#E0A96D] mb-2 transition"></i>
+                    <span class="font-medium text-[#5D5D5D] group-hover:text-[#6D4C41]">各項表單下載</span>
+                </a>
+
+                <!-- 連結 5 -->
+                <a href="#" class="flex flex-col items-center justify-center p-4 bg-[#FDFBF7] border border-[#F0E6DD] rounded-xl hover:bg-[#EEF5F2] hover:border-[#82B3A4] transition duration-200 group text-center">
+                    <i class="fa-solid fa-headset text-2xl text-[#AED1C6] group-hover:text-[#82B3A4] mb-2 transition"></i>
+                    <span class="font-medium text-[#5D5D5D] group-hover:text-[#6D4C41]">校安通報/請假專線</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="mt-auto py-6 text-center text-sm text-[#A07C66] border-t border-[#F0E6DD]">
+        <p>&copy; <span id="currentYear"></span> 班級重要資訊佈告欄</p>
+        <p class="mt-1 opacity-75">保持聯繫，共創美好學習環境 🌟</p>
+    </footer>
+
+    <!-- JavaScript 負責自動抓取當天日期 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            const today = new Date();
+            
+            // 設定標題下方的日期
+            document.getElementById('currentDate').textContent = `今天是 ${today.toLocaleDateString('zh-TW', dateOptions)}`;
+            
+            // 設定頁尾的年份
+            document.getElementById('currentYear').textContent = today.getFullYear();
+        });
+    </script>
+</body>
+</html>
